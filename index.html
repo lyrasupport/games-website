@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع لَـمّـة | ألعاب جماعية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎉 موقع لَـمّـة - ألعاب جماعية</h1>
+        <p>اختر اللعبة واستمتع مع العائلة والأصدقاء!</p>
+    </header>
+
+    <section class="score-board">
+        <div class="team">
+            <h3>الفريق الأول</h3>
+            <span id="score-team1">0</span>
+            <button onclick="changeScore('team1', 1)">+1</button>
+            <button onclick="changeScore('team1', -1)">-1</button>
+        </div>
+        <div class="team">
+            <h3>الفريق الثاني</h3>
+            <span id="score-team2">0</span>
+            <button onclick="changeScore('team2', 1)">+1</button>
+            <button onclick="changeScore('team2', -1)">-1</button>
+        </div>
+        <button class="reset-btn" onclick="resetScores()">إعادة ضبط النقاط</button>
+    </section>
+
+    <main class="games-container">
+
+        <div class="game-card">
+            <h2>🎭 لعبة بدون كلام</h2>
+            <p>مثل الكلمة بدون استخدام أي صوت خلال الوقت المحدد!</p>
+            
+            <div class="word-display" id="charades-word">اضغط "كلمة جديدة" لبدء اللعبة</div>
+            <div class="timer-display" id="charades-timer">01:00</div>
+
+            <div class="controls">
+                <button onclick="nextCharadesWord()">كلمة جديدة</button>
+                <button onclick="startTimer(60)">بدء المؤقت (60 ثانية)</button>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <h2>🕵️ لعبة خارج الموضوع</h2>
+            <p>سيعرف الجميع السالفة/الكلمة ما عدا شخص واحد سيكون "خارج الموضوع"!</p>
+            
+            <div id="imposter-setup">
+                <label>عدد اللاعبين:</label>
+                <input type="number" id="player-count" value="4" min="3" max="10">
+                <button onclick="setupImposterGame()">ابدأ الجولة</button>
+            </div>
+
+            <div id="imposter-game" style="display: none;">
+                <p id="player-turn">اللاعب رقم 1: اضغط للكشف عن دورك</p>
+                <div class="word-display" id="secret-word-display">***</div>
+                <button id="reveal-btn" onclick="revealRole()">كشف الدور</button>
+                <button onclick="resetImposterGame()">جولة جديدة</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
